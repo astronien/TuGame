@@ -1,12 +1,10 @@
 {
-  "sample": true,
-  "_note": "SAMPLE ONLY. Overwrite this whole file at release (see SITE.md). While \"sample\" is true the page ignores it and links to releases/latest.",
-  "versionCode": 0,
-  "versionName": "0.0.0-sample",
-  "apkUrl": "https://github.com/astronien/TuGame/releases/latest",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "size": 0,
-  "date": "2026-12-29",
-  "changelog": "ตัวอย่าง",
-  "changelogEn": "Sample"
+ "versionCode": 32,
+ "versionName": "0.22.1",
+ "apkUrl": "https://github.com/astronien/TuGame/releases/download/v0.22.1/TuGame-0.22.1.apk",
+ "sha256": "29bcc5f84b5fa12aba884e8035456570ebc94bb2878ebb00e62a0934e48be015",
+ "size": 112249005,
+ "date": "2026-12-29",
+ "changelog": "รุ่นแรกที่เปิดให้โหลดทั่วไป\n• โลโก้ใหม่\n• สูตรโกงในตัวเล่นของแอปครบทุกเครื่องที่ทำได้ ค้นหาได้ เปิดปิดระหว่างเล่นได้ และใส่รหัสเองด้วยจอย\n• สูตรโกงของเกมตู้\n• TuGame ตรวจรุ่นใหม่และอัปเดตตัวเองได้ คุณกดยืนยันก่อนเสมอ\n• เมนูภาษาอังกฤษ\n• หน้าบอกว่าฟังก์ชันไหนต้องใช้รูท และใช้อะไรแทนได้\n• ส่งรายงานปัญหาจากในแอป อ่านข้อความทั้งหมดก่อนส่ง",
+ "changelogEn": "First public release\n• New logo\n• Cheats for every built-in system that can take them: search, switch on and off while playing, or enter your own code with the gamepad\n• Cheats for arcade games\n• TuGame checks for new versions and updates itself after you confirm\n• English menus\n• A page that lists what needs root and what to use instead\n• Report a problem from the app, and read everything before it is sent"
 }
