@@ -1,0 +1,75 @@
+--- a/src/platform/libretro/libretro.c
++++ b/src/platform/libretro/libretro.c
+@@ -23,6 +23,7 @@
+ #ifdef M_CORE_GBA
+ #include <mgba/gba/core.h>
+ #include <mgba/gba/interface.h>
++#include <mgba/internal/gba/cheats.h>
+ #include <mgba/internal/gba/gba.h>
+ #endif
+ #include <mgba-util/memory.h>
+@@ -2172,20 +2173,32 @@
+ }
+ 
+ void retro_cheat_reset(void) {
+-	mCheatDeviceClear(core->cheatDevice(core));
++	// TuGame: take hooks and ROM patches out of the cartridge before the sets go.
++	// mCheatDeviceClear alone leaves the hook's breakpoint in the ROM, and the next
++	// hook on the same address then saves that breakpoint as the original opcode,
++	// which never returns.
++	struct mCheatDevice* device = core->cheatDevice(core);
++	size_t i;
++	for (i = mCheatSetsSize(&device->cheats); i--;) {
++		struct mCheatSet* set = *mCheatSetsGetPointer(&device->cheats, i);
++		set->enabled = false;
++		mCheatRefresh(device, set);
++		mCheatRemoveSet(device, set);
++		mCheatSetDeinit(set);
++	}
++	mCheatDeviceClear(device);
+ }
+ 
+ void retro_cheat_set(unsigned index, bool enabled, const char* code) {
+ 	UNUSED(index);
+-	UNUSED(enabled);
+-	struct mCheatDevice* device = core->cheatDevice(core);
+-	struct mCheatSet* cheatSet = NULL;
+-	if (mCheatSetsSize(&device->cheats)) {
+-		cheatSet = *mCheatSetsGetPointer(&device->cheats, 0);
+-	} else {
+-		cheatSet = device->createSet(device, NULL);
+-		mCheatAddSet(device, cheatSet);
++	if (!enabled) {
++		return;
+ 	}
++	// TuGame: one set for each call. Encryption seeds and the code type are kept in
++	// the set, so codes of two devices in one set spoil each other.
++	struct mCheatDevice* device = core->cheatDevice(core);
++	struct mCheatSet* cheatSet = device->createSet(device, NULL);
++	mCheatAddSet(device, cheatSet);
+ // Convert the super wonky unportable libretro format to something normal
+ #ifdef M_CORE_GBA
+ 	if (core->platform(core) == mPLATFORM_GBA) {
+@@ -2229,6 +2242,22 @@
+ 		}
+ 	}
+ #endif
++#ifdef M_CORE_GBA
++	if (core->platform(core) == mPLATFORM_GBA) {
++		// TuGame: sets that hook the same address share one breakpoint
++		struct GBACheatSet* mine = (struct GBACheatSet*) cheatSet;
++		size_t n;
++		for (n = 0; mine->hook && n < mCheatSetsSize(&device->cheats); ++n) {
++			struct GBACheatSet* other = (struct GBACheatSet*) *mCheatSetsGetPointer(&device->cheats, n);
++			if (other != mine && other->hook && other->hook->address == mine->hook->address) {
++				free(mine->hook);
++				mine->hook = other->hook;
++				++mine->hook->refs;
++				break;
++			}
++		}
++	}
++#endif
+ 	if (cheatSet->refresh) {
+ 		cheatSet->refresh(cheatSet, device);
+ 	}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TuGame ตู้เกม: รวมเกมเก่าและเกมพอร์ตไว้บนชั้นเดียว สำหรับ Android</title>
+<meta name="description" content="แอป Android ฟรีที่เปลี่ยนเครื่องของคุณเป็นตู้เกม เกมเก่าและเกมพอร์ตอยู่บนชั้นเดียวกัน หยิบตลับมาเสียบแล้วเล่นได้เลย เล่นได้ 20 เครื่องในแอป มีเกมฟรีให้โหลด 1,423 เกม">
+<meta name="theme-color" content="#28100d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://astronien.github.io/TuGame/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TuGame">
+<meta property="og:title" content="TuGame ตู้เกม: ตู้เกมทั้งร้าน อยู่ในมือคุณแล้ว">
+<meta property="og:description" content="แอปรวมเกมฟรีสำหรับ Android หยิบตลับมาเสียบแล้วเล่นได้เลย">
+<meta property="og:url" content="https://astronien.github.io/TuGame/">
+<meta property="og:image" content="https://astronien.github.io/TuGame/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ตู้ไม้วอลนัตมีแสงอุ่นลอดบานประตูเป็นรูปตัว T พร้อมชื่อ TuGame ตู้เกม">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/chonburi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-thai-looped-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(d){var l;try{l=localStorage.getItem('tugame-lang')}catch(e){}
+if(l!=='th'&&l!=='en')l=/^th\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'th')?'th':'en';
+d.lang=l;d.setAttribute('data-lang',l);d.classList.add('js')})(document.documentElement)
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="th">ข้ามไปเนื้อหา</span><span lang="en">Skip to content</span></a>
+
+<section class="scene" id="top" aria-label="TuGame">
+  <div class="stage">
+    <div class="inside" aria-hidden="true"><canvas></canvas><div class="light"></div></div>
+
+    <header class="fascia">
+      <a class="brand" href="#top"><img src="assets/logo.svg" width="40" height="40" alt=""><span class="word">TuGame</span><span class="word-th" lang="th" data-keep>ตู้เกม</span></a>
+      <nav aria-label="เมนูหลัก" data-en-aria-label="Main">
+        <a href="#video"><span lang="th">วิดีโอ</span><span lang="en">Video</span></a><a href="#install"><span lang="th">วิธีติดตั้ง</span><span lang="en">Install</span></a><a href="#faq"><span lang="th">คำถาม</span><span lang="en">FAQ</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="เลือกภาษา / Language"><a href="#th" id="th" data-set="th" hreflang="th"><span>ไทย</span></a><a href="#en" id="en" data-set="en" hreflang="en"><span>English</span></a></div>
+    </header>
+
+    <i class="leaf left" aria-hidden="true"><b></b></i>
+    <i class="leaf right" aria-hidden="true"><b></b></i>
+    <i class="drawer" aria-hidden="true"></i>
+
+    <div class="copy one">
+      <h1><span lang="th">ตู้เกมทั้งร้าน<br>อยู่ในมือคุณแล้ว</span><span lang="en">A cabinet of games,<br>in your hands</span></h1>
+      <p><span lang="th">TuGame เปลี่ยนเครื่อง Android เป็นตู้เกม เกมเก่ากับเกมพอร์ตของคุณอยู่บนชั้นเดียวกัน หยิบตลับมาเสียบแล้วเล่นได้เลย</span><span lang="en">TuGame turns an Android device into a game cabinet. Your retro games and ported games share one shelf: pick a cartridge, plug it in and play.</span></p>
+    </div>
+    <div class="copy two">
+      <a class="dl" href="https://github.com/astronien/TuGame/releases/latest"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.500M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="th">โหลด TuGame ฟรี</span><span lang="en">Download TuGame free</span></span></a>
+      <p class="ver"><span lang="th">รุ่นล่าสุดอยู่ที่ GitHub</span><span lang="en">Latest version on GitHub</span></p>
+      <p class="need"><span lang="th">ต้องใช้ Android 11 ขึ้นไป และชิป ARM 64 บิต</span><span lang="en">Needs Android 11 or later and a 64-bit ARM chip</span></p>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+<ol class="beats" aria-label="ฉากเปิดเกม" data-en-aria-label="The boot scene">
+  <li><img src="assets/img/beat-1.webp" width="960" height="540" loading="lazy" alt="หน้าคลังเกมของ TuGame แถวล่างเป็นตลับและแผ่นเรียงบนชั้น เลือกเกม MANGKHUT! อยู่" data-en-alt="The TuGame library with a row of cartridges and discs; the game MANGKHUT! is selected"><p><span lang="th">เลือกเกมจากชั้น</span><span lang="en">Pick a game from the shelf</span></p></li>
+  <li><img src="assets/img/beat-2.webp" width="960" height="540" loading="lazy" alt="ตลับเกมลอยลงมาที่ช่องเสียบของเครื่องเกมบนโต๊ะไม้ หน้าทีวีจอแก้ว" data-en-alt="The cartridge comes down to the slot of a console on a wooden desk in front of a CRT television"><p><span lang="th">ตลับลอยไปเสียบเข้าเครื่อง</span><span lang="en">The cartridge flies into the console</span></p></li>
+  <li><img src="assets/img/beat-3.webp" width="960" height="540" loading="lazy" alt="ทีวีจอแก้วติดขึ้นมา แสงจากจออาบเครื่องเกมและของบนโต๊ะ" data-en-alt="The CRT lights up and its glow falls on the console and the desk"><p><span lang="th">จอติด ทั้งห้องสว่างตาม</span><span lang="en">The TV warms up and lights the room</span></p></li>
+  <li><img src="assets/img/beat-4.webp" width="960" height="540" loading="lazy" alt="กล้องซูมเข้าไปจนจอทีวีเต็มภาพ เห็นเกมกำลังเล่น" data-en-alt="The camera moves in until the TV screen fills the picture and the game is running"><p><span lang="th">แล้วคุณก็อยู่ในเกม <small>ฉากนี้ในแอปยาวราว 2.5 วินาที กด A ข้ามได้ จะตั้งให้สั้นลงหรือปิดไปเลยก็ได้</small></span><span lang="en">And you are in the game <small>In the app this takes about 2.5 seconds. Press A to skip it, or make it shorter or turn it off.</small></span></p></li>
+</ol>
+
+<section class="video wrap" id="video">
+  <div class="head"><h2><span lang="th">ดูทั้งตู้ใน 68 วินาที</span><span lang="en">See the whole cabinet in 68 seconds</span></h2>
+  <p><span lang="th">มีเสียงดนตรี วิดีโอนี้ทำจากรุ่น 0.20 ตอนนั้นเล่นในแอปได้ 17 เครื่อง ตอนนี้ได้ 20</span><span lang="en">With music. Made with version 0.20, which played 17 systems inside the app. It is now 20.</span></p></div>
+  <div class="screen film">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="assets/img/launch-poster.webp" aria-label="วิดีโอเปิดตัว TuGame ยาว 68 วินาที" data-en-aria-label="TuGame launch video, 68 seconds">
+      <source src="assets/video/launch-720.mp4" type="video/mp4" media="(max-width:960px)">
+      <source src="assets/video/launch.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="assets/video/launch.en.vtt">
+      <track kind="captions" srclang="th" label="ไทย" src="assets/video/launch.th.vtt">
+    </video>
+    <button class="knob" type="button" hidden aria-label="เล่นวิดีโอ" data-en-aria-label="Play the video"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.2v13.600L19 12z" fill="currentColor"/></svg></button>
+  </div>
+  <details class="sum"><summary><span lang="th">อ่านสรุปวิดีโอเป็นตัวหนังสือ</span><span lang="en">Read the video as text</span></summary>
+  <p><span lang="th">เริ่มในห้องมืด บนโต๊ะมีเครื่องเกมหลายรุ่น ขึ้นข้อความว่า เกมที่คุณรัก กระจายอยู่คนละเครื่อง คนละแอป ถึงเวลารวมไว้ที่เดียว แล้วไฟหน้าตู้เกม TuGame ก็ติด จากนั้นเป็นภาพเครื่องเกม 32 แบบ คลังเกมพร้อมวิดีโอตัวอย่าง ตลับที่ลอยไปเสียบเครื่องแล้วกล้องซูมเข้าจอ เกมที่เล่นในแอป เมนูด่วนที่เปิดด้วยการกด Select ค้าง เกมภาษาอังกฤษที่เปลี่ยนเป็นภาษาไทย ร้านเกมฟรี 1,423 เกม และหน้าจอที่จัดตัวเองตามจอทุกทรง ปิดท้ายด้วยข้อความ ตู้เกมทั้งร้าน อยู่ในมือคุณแล้ว</span><span lang="en">It opens in a dark room with several consoles on a desk. Text reads: the games you love, scattered across devices and apps, it is time to bring them together. The TuGame arcade sign lights up. Then come scenes for 32 systems, the library with video previews, a cartridge flying into its console and the camera moving into the TV, games running inside the app, the quick menu opened by holding Select, an English game switching to Thai, the store with 1,423 free games, and the layout fitting itself to every screen shape. It ends with: a whole arcade, now in your hands.</span></p></details>
+</section>
+
+<section class="lib wrap">
+  <div class="head"><h2><span lang="th">ทุกเกมอยู่บนชั้นเดียวกัน</span><span lang="en">Every game on one shelf</span></h2>
+  <p><span lang="th">เกมพอร์ตกับไฟล์เกมเก่าอยู่ในคลังเดียว แต่ละเกมเป็นตลับ แผ่น การ์ด หรือเหรียญตามเครื่องของมัน เลื่อนไปหยุดที่เกมไหน วิดีโอของเกมนั้นก็เล่นขึ้นมาเต็มจอ</span><span lang="en">Ported apps and retro game files live in one library. Each game is a cartridge, disc, card or coin, just like on its own system. Stop on one and its video plays across the screen.</span></p>
+  <p><span lang="th">ปก โลโก้ และวิดีโอ TuGame หามาให้เองจากคลังสาธารณะ เกมไหนหาไม่เจอหรือไม่ถูกใจ เลือกใหม่หรือใส่ไฟล์ของคุณเองได้</span><span lang="en">TuGame finds covers, logos and videos by itself in public archives. If one is missing or you don't like it, choose another or use your own file.</span></p></div>
+  <figure class="screen bleed"><video class="loop" muted loop playsinline preload="none" width="1280" height="720" poster="assets/img/lib-poster.webp" data-src="assets/video/lib.mp4" data-src-p="assets/video/lib-p.mp4" data-poster-p="assets/img/lib-poster-p.webp" aria-label="เลื่อนเลือกเกมในคลัง ปก โลโก้ และวิดีโอพื้นหลังเปลี่ยนตามเกม" data-en-aria-label="Moving through the library; the cover, logo and background video change with each game"></video></figure>
+  <p class="note"><span lang="th">อัดจากแอปจริงบนเครื่องจริง ส่วนเกมในภาพเป็นเกมสมมติที่ทำขึ้นเพื่อสาธิต</span><span lang="en">Recorded from the real app on a real device. The games shown are made up for this demo.</span></p>
+</section>
+
+<section class="case" id="systems">
+  <div class="case-top"><h2><span lang="th">20 เครื่อง เล่นในแอปได้เลย</span><span lang="en">20 systems, played right inside the app</span></h2>
+  <p><span lang="th">ไม่ต้องลงแอปเล่นเกมตัวอื่นเพิ่ม วางไฟล์เกมของคุณไว้ในเครื่อง แล้วเลือกจากชั้นได้เลย</span><span lang="en">No other emulator to install. Put your own game files on the device and pick them from the shelf.</span></p></div>
+  <ul class="shelves">
+    <li><img src="assets/carts/nes.webp" width="463" height="300" loading="lazy" alt=""><span class="price">Famicom</span></li>
+    <li><img src="assets/carts/snes.webp" width="440" height="300" loading="lazy" alt=""><span class="price">Super Famicom</span></li>
+    <li><img src="assets/carts/gb.webp" width="261" height="300" loading="lazy" alt=""><span class="price">Game Boy</span></li>
+    <li><img src="assets/carts/gbc.webp" width="261" height="300" loading="lazy" alt=""><span class="price">Game Boy Color</span></li>
+    <li><img src="assets/carts/gba.webp" width="512" height="300" loading="lazy" alt=""><span class="price">GBA</span></li>
+    <li><img src="assets/carts/virtualboy.webp" width="259" height="300" loading="lazy" alt=""><span class="price">Virtual Boy</span></li>
+    <li><img src="assets/carts/gameandwatch.webp" width="375" height="300" loading="lazy" alt=""><span class="price">Game &amp; Watch</span></li>
+    <li><img src="assets/carts/mastersystem.webp" width="465" height="300" loading="lazy" alt=""><span class="price">Master System</span></li>
+    <li><img src="assets/carts/megadrive.webp" width="494" height="300" loading="lazy" alt=""><span class="price">Mega Drive</span></li>
+    <li><img src="assets/carts/segacd.webp" width="300" height="300" loading="lazy" alt=""><span class="price">Mega-CD</span></li>
+    <li><img src="assets/carts/sega32x.webp" width="494" height="300" loading="lazy" alt=""><span class="price">32X</span></li>
+    <li><img src="assets/carts/gamegear.webp" width="291" height="300" loading="lazy" alt=""><span class="price">Game Gear</span></li>
+    <li><img src="assets/carts/saturn.webp" width="300" height="300" loading="lazy" alt=""><span class="price">Saturn</span></li>
+    <li><img src="assets/carts/pcengine.webp" width="190" height="300" loading="lazy" alt=""><span class="price">PC Engine</span></li>
+    <li><img src="assets/carts/ngp.webp" width="270" height="300" loading="lazy" alt=""><span class="price">Neo Geo Pocket</span></li>
+    <li><img src="assets/carts/wonderswan.webp" width="378" height="300" loading="lazy" alt=""><span class="price">WonderSwan</span></li>
+    <li><img src="assets/carts/atari2600.webp" width="248" height="300" loading="lazy" alt=""><span class="price">Atari 2600</span></li>
+    <li><img src="assets/carts/atarilynx.webp" width="300" height="300" loading="lazy" alt=""><span class="price">Atari Lynx</span></li>
+    <li><img src="assets/carts/pico8.webp" width="266" height="300" loading="lazy" alt=""><span class="price">PICO-8</span></li>
+    <li><img src="assets/carts/arcade.webp" width="300" height="300" loading="lazy" alt=""><span class="price"><span lang="th">เกมตู้</span><span lang="en">Arcade</span></span></li>
+    <li class="toy" aria-hidden="true"><img src="assets/carts/mangkhut.webp" width="200" height="300" loading="lazy" alt=""></li>
+  </ul>
+  <div class="case-base">
+    <p><span lang="th">Mega-CD ต้องมีไฟล์ BIOS ของคุณเอง Saturn บางเกมก็ต้องใช้</span><span lang="en">Mega-CD needs your own BIOS file, and so do some Saturn games.</span></p>
+    <p><span lang="th"><b>อีก 12 เครื่อง TuGame ส่งเกมไปเปิดในแอปของเครื่องนั้นให้</b> PS1, PS2, PSP, PS Vita, GameCube, Wii, Wii U, Nintendo DS, 3DS, Nintendo 64, Switch และ Dreamcast ตอนนี้ลองกับเกมจริงแล้วเฉพาะ PS1, PS2 และ PSP</span><span lang="en"><b>For 12 more systems TuGame hands the game to that system's own app.</b> PS1, PS2, PSP, PS Vita, GameCube, Wii, Wii U, Nintendo DS, 3DS, Nintendo 64, Switch and Dreamcast. So far only PS1, PS2 and PSP have been tried with real games.</span></p>
+  </div>
+</section>
+
+<section class="menu wrap duo">
+  <div class="head"><h2><span lang="th">กด Select ค้าง<br>ทุกอย่างอยู่ตรงนั้น</span><span lang="en">Hold Select and<br>it's all there</span></h2>
+  <p><span lang="th">เซฟและโหลดจุดที่เล่นอยู่ เร่งความเร็ว ปรับแสง เสียง และขนาดภาพ โดยไม่ต้องออกจากเกม</span><span lang="en">Save and load your spot, speed the game up, change brightness, sound and picture size, all without leaving the game.</span></p>
+  <p><span lang="th">อยากเปลี่ยนเกมก็สลับจากเมนูนี้ได้ TuGame เก็บจุดที่ค้างไว้ให้ กลับมาเมื่อไรก็เล่นต่อจากตรงเดิม</span><span lang="en">Want another game? Switch from the same menu. TuGame keeps your place, so you can pick up where you left off.</span></p>
+  <p class="note"><span lang="th">ใช้ได้เลยกับเกมที่เล่นในแอป ส่วนเกมที่เปิดผ่านแอปอื่นต้องมี root และ Game &amp; Watch ยังเซฟจุดไม่ได้</span><span lang="en">Works out of the box for games played inside the app. Games opened in other apps need root, and Game &amp; Watch cannot save its place yet.</span></p></div>
+  <figure class="screen"><video class="loop" muted loop playsinline preload="none" width="1280" height="720" poster="assets/img/menu-poster.webp" data-src="assets/video/menu.mp4" data-src-p="assets/video/menu-p.mp4" data-poster-p="assets/img/menu-poster-p.webp" aria-label="กด Select ค้างระหว่างเล่น เมนูด่วนเลื่อนออกมา แล้วสลับไปอีกเกม" data-en-aria-label="Holding Select during a game opens the quick menu, then switches to another game"></video></figure>
+</section>
+
+<section class="thai wrap duo flip">
+  <div class="head"><h2><span lang="th">เกมเดิม<br>อ่านเป็นภาษาไทย</span><span lang="en">The same game,<br>in Thai</span></h2>
+  <p><span lang="th">TuGame มีรายชื่อฉบับแปลไทยกว่า 1,000 รายการจากหลายทีม และบอกได้ว่าเกมไหนบนชั้นของคุณมีคนแปลแล้ว</span><span lang="en">TuGame lists over 1,000 Thai fan translations by many teams, and tells you which games on your shelf have one.</span></p>
+  <p><span lang="th">ทีมที่เปิดให้โหลดตรง กดปุ่มเดียวแอปลงให้จนจบ ทีมอื่นแอปเปิดหน้าเว็บของทีมนั้นให้ในตัว แล้วรับไฟล์ที่ได้มาขึ้นชั้นให้เอง ไฟล์เกมเดิมของคุณไม่ถูกแก้</span><span lang="en">When a team allows direct downloads, one button does it all. For the others the app opens the team's own page inside TuGame and shelves the file you get back. Your original game file is never changed.</span></p>
+  <p class="note"><span lang="th">คำแปลเป็นผลงานของแต่ละทีม ไม่ได้อยู่ใน TuGame และคุณต้องมีไฟล์เกมของตัวเอง</span><span lang="en">The translations belong to their teams and are not part of TuGame. You need your own game file.</span></p></div>
+  <div class="screen compare" style="--x:53%">
+    <img src="assets/img/rain-th.webp" width="1080" height="720" loading="lazy" alt="เกมสาธิตชื่อ TEMPLE OF RAIN บทพูดเป็นภาษาไทยว่า ฝนไม่หยุดตกเลย มาร้อยคืนแล้ว" data-en-alt="Demo game TEMPLE OF RAIN with its dialogue in Thai">
+    <img class="over" src="assets/img/rain-en.webp" width="1080" height="720" loading="lazy" alt="ฉากเดียวกัน บทพูดเดิมเป็นภาษาอังกฤษว่า The rain has not stopped for a hundred nights." data-en-alt="The same scene with the original English dialogue: The rain has not stopped for a hundred nights.">
+    <span class="tag tl" lang="th" data-keep>ไทย</span><span class="tag tr" lang="en" data-keep>English</span>
+    <i class="bar" aria-hidden="true"><b></b></i>
+    <input type="range" min="0" max="100" value="53" aria-label="เลื่อนเทียบภาษาไทยกับภาษาอังกฤษ" data-en-aria-label="Slide to compare Thai and English">
+  </div>
+</section>
+
+<section class="store wrap">
+  <div class="head"><h2><span lang="th">เกมฟรี 1,423 เกม โหลดลงเครื่องได้เลย</span><span lang="en">1,423 free games, ready to download</span></h2>
+  <p><span lang="th">เป็นเกมที่ผู้ทำแจกเองสำหรับเครื่องยุคเก่า ในร้านไม่มีเกมที่วางขาย กดโหลดแล้วขึ้นชั้นพร้อมเล่น ไฟล์มาจากต้นทางของแต่ละเกมโดยตรง มีบางเกมเป็นตัวอย่างให้ลองก่อน</span><span lang="en">These are homebrew games given away by the people who made them, never commercial releases. Press download and the game is on your shelf. Files come straight from each game's source. A few are demos.</span></p></div>
+  <figure class="screen"><video class="loop" muted loop playsinline preload="none" width="1280" height="720" poster="assets/img/store-poster.webp" data-src="assets/video/store.mp4" data-src-p="assets/video/store-p.mp4" data-poster-p="assets/img/store-poster-p.webp" aria-label="เลื่อนดูเกมฟรีในร้าน แต่ละเกมมีภาพ คำอธิบาย และปุ่มโหลดลงเครื่อง" data-en-aria-label="Browsing free games in the store, each with pictures, a description and a download button"></video></figure>
+</section>
+
+<section class="fit">
+  <div class="wrap"><div class="head"><h2><span lang="th">จอทรงไหนก็เต็มจอ</span><span lang="en">Fills any screen shape</span></h2>
+  <p><span lang="th">จอกว้าง จอยาว จอ 4:3 หรือจอจัตุรัส TuGame จัดหน้าใหม่ให้พอดีเอง</span><span lang="en">Wide, extra wide, 4:3 or square: TuGame rearranges itself to fit.</span></p></div></div>
+  <ul class="row">
+    <li><img src="assets/img/fit-169.webp" width="960" height="540" loading="lazy" alt="หน้าคลังเกมบนจอ 16:9" data-en-alt="The library on a 16:9 screen"><span class="price">16:9</span></li>
+    <li><img src="assets/img/fit-43.webp" width="720" height="540" loading="lazy" alt="หน้าคลังเกมบนจอ 4:3" data-en-alt="The library on a 4:3 screen"><span class="price">4:3</span></li>
+    <li><img src="assets/img/fit-11.webp" width="540" height="540" loading="lazy" alt="หน้าคลังเกมบนจอจัตุรัส" data-en-alt="The library on a square screen"><span class="price">1:1</span></li>
+    <li><img src="assets/img/fit-209.webp" width="1200" height="540" loading="lazy" alt="หน้าคลังเกมบนจอ 20:9" data-en-alt="The library on a 20:9 screen"><span class="price">20:9</span></li>
+  </ul>
+  <p class="note wrap"><span lang="th">ภาพทั้งสี่ได้จากการตั้งขนาดจอบนเครื่องเดียวกัน ยังไม่ได้ลองบนเครื่องที่จอเป็น 4:3 หรือจัตุรัสจริง</span><span lang="en">All four were captured by changing the screen size on one device. It has not been tried on real 4:3 or square hardware yet.</span></p>
+</section>
+
+<section class="care wrap">
+  <h2><span lang="th">เรื่องที่ดูแลให้</span><span lang="en">The things it looks after</span></h2>
+  <dl>
+    <div><dt><span lang="th">สูตรโกง</span><span lang="en">Cheats</span></dt><dd><span lang="th">เปิดเมนูของเกม แล้วแอปไปหาสูตรที่ตรงกับเกมนั้นมาให้ เปิดปิดทีละข้อได้แม้กำลังเล่นอยู่ เกมที่ไม่มีคนทำสูตรไว้ ใส่รหัสเองด้วยจอยได้</span><span lang="en">Open a game's menu and the app looks up cheats for it. Turn them on or off one by one, even while you play. If nobody has written any for your game, enter your own code with the gamepad.</span></dd></div>
+    <div><dt><span lang="th">สำรองเซฟ</span><span lang="en">Save backup</span></dt><dd><span lang="th">เก็บเซฟเป็นไฟล์ zip บน SD card วันละครั้งเมื่อมีเซฟใหม่ และกู้คืนได้จากในแอป</span><span lang="en">Once a day, if there are new saves, they go into a zip file on your SD card. Restore them from inside the app.</span></dd></div>
+    <div><dt><span lang="th">อัปเดตตัวเอง</span><span lang="en">Self-update</span></dt><dd><span lang="th">มีรุ่นใหม่แล้วแอปบอก กดโหลดและลงทับได้จากในแอป Android จะถามยืนยันก่อนเสมอ</span><span lang="en">The app tells you when a new version is out, then downloads and installs it from inside TuGame. Android always asks you to confirm.</span></dd></div>
+    <div><dt><span lang="th">ใช้จอยล้วน</span><span lang="en">Controller only</span></dt><dd><span lang="th">ทุกหน้าสั่งได้ด้วยจอย A คือตกลง B คือยกเลิกเสมอ ไม่ต้องเอื้อมไปแตะจอ</span><span lang="en">Every page works with a controller. A always confirms and B always cancels, so you never have to reach for the screen.</span></dd></div>
+    <div><dt><span lang="th">ไม่มีโฆษณา</span><span lang="en">No ads</span></dt><dd><span lang="th">ไม่มีโฆษณา ไม่มีตัวเก็บสถิติผู้ใช้ รายงานปัญหาส่งก็ต่อเมื่อคุณอ่านแล้วกดส่งเอง</span><span lang="en">No ads and no usage tracking. A problem report is sent only after you have read it and pressed send.</span></dd></div>
+  </dl>
+  <aside class="lab"><h3><span lang="th">พอร์ตเกม Switch ในเครื่อง</span><span lang="en">Porting Switch games on the device</span> <span><span lang="th">ทดลอง</span><span lang="en">Experimental</span></span></h3>
+  <p><span lang="th">TuGame มีเครื่องมือแปลงเกม Switch ให้เป็นแอป Android โดยไม่ใช้คอมพิวเตอร์ ใช้ไฟล์เกมและกุญแจที่คุณดัมป์จากเครื่องของคุณเอง ในแอปไม่มีของสองอย่างนี้ ส่วนนี้ยังอยู่ขั้นทดลอง ยังไม่เคยพอร์ตเกมจริงในเครื่องจนจบทุกขั้นตอน</span><span lang="en">TuGame includes tools that turn a Switch game into an Android app without a computer. They use the game file and keys you dumped from your own console; neither comes with the app. This part is experimental: no real game has been ported on the device from start to finish yet.</span></p></aside>
+</section>
+
+<section class="desk" id="install">
+  <div class="book">
+    <div class="page">
+      <h2><span lang="th">วิธีติดตั้ง</span><span lang="en">How to install</span></h2>
+      <ol class="steps">
+        <li><h3><span lang="th">โหลดไฟล์</span><span lang="en">Download the file</span></h3><p><span lang="th">เปิดหน้านี้บนเครื่องที่จะใช้เล่น แล้วกดปุ่มโหลด</span><span lang="en">Open this page on the device you will play on and press download.</span></p><a class="dl small" href="https://github.com/astronien/TuGame/releases/latest"><span><span lang="th">โหลด TuGame</span><span lang="en">Download TuGame</span></span></a><p class="ver small"><span lang="th">รุ่นล่าสุดอยู่ที่ GitHub</span><span lang="en">Latest version on GitHub</span></p></li>
+        <li><h3><span lang="th">เปิดไฟล์ที่โหลดมา</span><span lang="en">Open the file</span></h3><p><span lang="th">แตะที่แจ้งเตือนเมื่อโหลดเสร็จ หรือเปิดจากโฟลเดอร์ Download ไฟล์ลงท้ายด้วย .apk</span><span lang="en">Tap the notification when it finishes, or find it in the Download folder. The name ends in .apk.</span></p></li>
+        <li><h3><span lang="th">อนุญาตให้ติดตั้ง</span><span lang="en">Allow the install</span></h3><p><span lang="th">ครั้งแรก Android จะบอกว่ายังไม่อนุญาตให้ติดตั้งแอปที่ไม่รู้จัก กด การตั้งค่า เปิดสวิตช์นี้ แล้วกดย้อนกลับ</span><span lang="en">The first time, Android says it may not install unknown apps from this source. Press Settings, turn this switch on, then go back.</span></p><div class="toggle" aria-hidden="true"><span><span lang="th">อนุญาตจากแหล่งที่มานี้</span><span lang="en">Allow from this source</span></span><i></i></div><p class="fine"><span lang="th">ติดตั้งเสร็จแล้วปิดสวิตช์กลับได้</span><span lang="en">You can turn it off again afterwards.</span></p></li>
+        <li><h3><span lang="th">กดติดตั้ง แล้วเปิด TuGame</span><span lang="en">Press install, then open TuGame</span></h3><p><span lang="th">ครั้งแรกแอปจะพาตั้งค่าทีละขั้น และหาโฟลเดอร์เกมในเครื่องกับ SD card ให้</span><span lang="en">On first run the app walks you through setup and looks for game folders on the device and SD card.</span></p></li>
+      </ol>
+    </div>
+    <div class="page">
+      <h2><span lang="th">ตรวจว่าไฟล์ครบ</span><span lang="en">Check the file</span></h2>
+      <p><span lang="th">ขั้นนี้ไม่บังคับ รหัส SHA-256 เป็นเหมือนลายนิ้วมือของไฟล์ ถ้าไฟล์ที่คุณโหลดได้รหัสเดียวกับข้างล่าง แปลว่าโหลดมาครบและเป็นไฟล์เดียวกับที่เราปล่อย</span><span lang="en">This step is optional. A SHA-256 code is like a fingerprint. If your file gives the same code as the one below, it arrived complete and is the same file we released.</span></p>
+      <div class="sha"><p class="lbl">SHA-256 <span class="sha-ver"></span></p><code id="sha"><span lang="th">ดูได้ที่หน้าโหลดบน GitHub</span><span lang="en">See the download page on GitHub</span></code><button type="button" class="copy-sha" hidden><span lang="th">คัดลอก</span><span lang="en">Copy</span></button></div>
+      <div class="check" hidden><h3><span lang="th">ให้หน้านี้ตรวจให้</span><span lang="en">Let this page check it</span></h3><p><span lang="th">เลือกไฟล์ .apk ที่โหลดมา ไฟล์ถูกอ่านในเครื่องของคุณเท่านั้น ไม่ได้ส่งไปไหน</span><span lang="en">Choose the .apk you downloaded. It is read on your device only and is not sent anywhere.</span></p><label class="pick"><input type="file" accept=".apk,application/vnd.android.package-archive"><span><span lang="th">เลือกไฟล์</span><span lang="en">Choose file</span></span></label><p class="result" role="status" aria-live="polite"></p></div>
+      <h3><span lang="th">ตรวจบนคอมพิวเตอร์</span><span lang="en">Check on a computer</span></h3>
+      <p class="cmd"><b>Windows</b><code>certutil -hashfile TuGame.apk SHA256</code></p>
+      <p class="cmd"><b>Mac</b><code>shasum -a 256 TuGame.apk</code></p>
+      <p class="cmd"><b>Linux</b><code>sha256sum TuGame.apk</code></p>
+      <p class="fine"><span lang="th">เปลี่ยน TuGame.apk เป็นชื่อไฟล์ที่โหลดมา</span><span lang="en">Replace TuGame.apk with the name of your file.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2><span lang="th">คำถาม<br>ที่ถามบ่อย</span><span lang="en">Questions</span></h2>
+  <div class="qa">
+    <details open><summary><span lang="th">มีเกมมาให้ไหม</span><span lang="en">Does it come with games?</span></summary><p><span lang="th">ไม่มี คุณใช้ไฟล์เกมของคุณเอง เราไม่แจกและไม่บอกที่หาเกม ไฟล์ BIOS หรือกุญแจ เกมที่โหลดจากในแอปได้มีเฉพาะเกมฟรีที่ผู้ทำแจกเองในร้าน</span><span lang="en">No. You use your own game files. We do not include, or point you to, games, BIOS files or keys. The only games you can download in the app are the free ones in the store, given away by their makers.</span></p></details>
+    <details><summary><span lang="th">ต้อง root เครื่องไหม</span><span lang="en">Do I need root?</span></summary><p><span lang="th">ไม่ต้อง คลังเกม เกมที่เล่นในแอป ร้าน และฉบับแปลไทยใช้ได้ครบ ส่วนที่ต้องมี root คือเมนูด่วนและการเก็บจุดค้างของเกมที่เปิดในแอปอื่น สูตรโกงของ PS1 สำรองเซฟของ PS1 กับเกมพอร์ต และการปรับความแรงเครื่องแยกแต่ละเกม</span><span lang="en">No. The library, games played inside the app, the store and Thai translations all work without it. Root is needed for the quick menu and kept places in games opened by other apps, PS1 cheats, backing up PS1 and ported-game saves, and setting device power per game.</span></p></details>
+    <details><summary><span lang="th">ฟรีจริงไหม</span><span lang="en">Is it really free?</span></summary><p><span lang="th">ฟรี ไม่มีโฆษณา ไม่มีรุ่นเสียเงิน และห้ามนำไปขาย เพราะบางส่วนในแอปมีสัญญาอนุญาตที่ห้ามใช้เพื่อการค้า</span><span lang="en">Yes. No ads, no paid version, and it may not be sold, because some parts inside are licensed for non-commercial use only.</span></p></details>
+    <details><summary><span lang="th">อัปเดตอย่างไร</span><span lang="en">How do updates work?</span></summary><p><span lang="th">แอปตรวจรุ่นใหม่จากหน้านี้เอง ถ้ามีจะบอกที่หน้าหลัก หรือเปิดดูเองที่ ตั้งค่า แล้วเลือก อัปเดต TuGame หรือจะโหลดไฟล์ใหม่จากหน้านี้ไปลงทับก็ได้ เซฟกับการตั้งค่ายังอยู่</span><span lang="en">The app checks this site for new versions and tells you on the home screen. You can also open Settings and choose Update TuGame, or download the new file here and install it over the old one. Your saves and settings stay.</span></p></details>
+    <details><summary><span lang="th">Android เตือนตอนติดตั้ง ปกติไหม</span><span lang="en">Android warns me during install. Is that normal?</span></summary><p><span lang="th">ปกติ TuGame ไม่ได้อยู่ใน Play Store เครื่องจึงถามก่อน ถ้า Play Protect ขอสแกนก็ให้สแกนได้ ถ้าอยากแน่ใจ เทียบรหัส SHA-256 ตาม<a href="#install">วิธีด้านบน</a></span><span lang="en">Yes. TuGame is not on the Play Store, so the device asks first. If Play Protect offers to scan it, let it. To be sure, compare the SHA-256 code <a href="#install">as shown above</a>.</span></p></details>
+    <details><summary><span lang="th">ใช้กับเครื่องไหนได้บ้าง</span><span lang="en">Which devices does it work on?</span></summary><p><span lang="th">ลองจริงแล้วเครื่องเดียวคือ Mangmi Pocket Max เครื่องอื่นที่เป็น Android 11 ขึ้นไปและชิป ARM 64 บิตน่าจะใช้ได้ แต่ยังไม่ได้ลอง ถ้าไม่มีจอย ปุ่มจะขึ้นบนจอตอนเล่นเกม ลองแล้วเป็นอย่างไรบอกเราได้</span><span lang="en">So far it has been tested on one device, the Mangmi Pocket Max. Others with Android 11 or later and a 64-bit ARM chip should work but are untested. Without a controller, buttons appear on screen while you play. Tell us how it goes on yours.</span></p></details>
+    <details><summary><span lang="th">เจอปัญหาแจ้งที่ไหน</span><span lang="en">Where do I report a problem?</span></summary><p><span lang="th">ในแอปเลือก ตั้งค่า แล้ว ส่งรายงานปัญหา หรือเขียนเองที่ <a href="https://github.com/astronien/TuGame/issues">หน้าแจ้งปัญหาบน GitHub</a> บอกชื่อเครื่อง รุ่น Android และขั้นตอนก่อนเกิดปัญหา</span><span lang="en">In the app, open Settings and choose Report a problem. Or write it on the <a href="https://github.com/astronien/TuGame/issues">GitHub issues page</a>. Include your device, Android version and what you did before it happened.</span></p></details>
+  </div>
+</section>
+
+<section class="last">
+  <img src="assets/img/room.webp" width="1600" height="670" loading="lazy" alt="ห้องมืด มีทีวีจอแก้วเปิดอยู่บนโต๊ะไม้ ข้างเครื่องเกม" data-en-alt="A dark room with a CRT television glowing on a wooden desk beside a console">
+  <div class="wrap"><h2><span lang="th">คืนนี้เล่นเกมไหนดี</span><span lang="en">What are you playing tonight?</span></h2>
+  <a class="dl" href="https://github.com/astronien/TuGame/releases/latest"><span><span lang="th">โหลด TuGame ฟรี</span><span lang="en">Download TuGame free</span></span></a><p class="ver"><span lang="th">รุ่นล่าสุดอยู่ที่ GitHub</span><span lang="en">Latest version on GitHub</span></p></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="brand"><img src="assets/logo.svg" width="40" height="40" alt=""><span class="word">TuGame</span><span class="word-th" lang="th" data-keep>ตู้เกม</span></p>
+  <ul class="links">
+    <li><a href="https://github.com/astronien/TuGame">GitHub</a></li>
+    <li><a href="https://github.com/astronien/TuGame/releases"><span lang="th">ทุกรุ่นที่ปล่อย</span><span lang="en">All releases</span></a></li>
+    <li><a href="https://github.com/astronien/TuGame/blob/main/THIRD_PARTY.md"><span lang="th">สัญญาอนุญาตและที่มา</span><span lang="en">Licences and credits</span></a></li>
+    <li><a href="https://github.com/astronien/TuGame/tree/main/open-source"><span lang="th">ซอร์สของส่วนที่เป็นโอเพนซอร์ส</span><span lang="en">Source of the open-source parts</span></a></li>
+  </ul>
+  <div class="credits">
+    <p><span lang="th">TuGame ไม่เกี่ยวข้องกับผู้ผลิตเครื่องเกมรายใด ชื่อเครื่องเกมเป็นเครื่องหมายการค้าของเจ้าของแต่ละราย ใช้เพื่อบอกว่าเล่นเกมของเครื่องไหนได้เท่านั้น</span><span lang="en">TuGame is not affiliated with any console maker. System names are trademarks of their owners and are used only to say which games can be played.</span></p>
+    <p><span lang="th">เกมในร้านที่เห็นในหน้านี้และในวิดีโอเป็นของผู้ทำแต่ละราย</span><span lang="en">The store games seen on this page and in the video belong to their makers</span>: Dusky Dungeon (InvertedHat), Renegade Rush, WYRMHOLE, CrossConnect (quinnp), Tobu Tobu Girl Deluxe (Tangram Games), Potion Panic, Rebound (DevEd), BeatBeast (afska), Unstoppable Knight (Rafagars), GBHack (statico), Max Pirate (Lemmy Hawkins), Sushi Nights (Zalo), xniq (exelotl, Rik, Pyro_Pyro), PostBot (Tobias Rojahn), Tuff (BonsaiDen), GB Corp. (Dr. Ludos), Aevilia (ISSOtm, Kai, Parzival, Charmy). <span lang="th">ภาพของ</span><span lang="en">Art of</span> Dawn Will Come <span lang="th">โดย</span><span lang="en">by</span> <a href="https://eishiya.itch.io/dawn-will-come">eishiya</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p><span lang="th">ฟอนต์ Chonburi โดย Cadson Demak และ IBM Plex Sans Thai Looped โดย IBM ใช้สัญญา</span><span lang="en">Fonts: Chonburi by Cadson Demak and IBM Plex Sans Thai Looped by IBM, under the</span> <a href="assets/fonts/OFL.txt">SIL Open Font License</a><span lang="th"> &nbsp;ลายไม้ หนังสือ และทีวีในฉากมาจาก Poly Haven (CC0)</span><span lang="en">. Wood, books and the TV in the scenes are from Poly Haven (CC0).</span></p>
+    <p><span lang="th">หน้านี้ไม่มีตัวติดตาม ไม่มีคุกกี้ และไม่โหลดอะไรจากเว็บอื่น</span><span lang="en">This page has no trackers and no cookies, and loads nothing from other sites.</span></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

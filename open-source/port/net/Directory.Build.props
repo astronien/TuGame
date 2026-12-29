@@ -1,0 +1,21 @@
+<!-- NativeAOT settings of the two .NET tools (dmsh_xlate, nx_extract) for the device. build_net.sh puts this file and Directory.Build.targets beside each tool's project in its
+     copy of the sources; the projects themselves stay as they are (their hash is part of cache keys). -->
+<Project>
+  <PropertyGroup>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- dmsh_xlate adds an int to a JsonArray ("fetch1d"), which asks the default serializer options for its type: without this it throws in AOT, although the JIT build does not -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <EventSourceSupport>false</EventSourceSupport>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <StackTraceSupport>true</StackTraceSupport>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <StripSymbols>true</StripSymbols>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux-bionic'))">
+    <PublishAotUsingRuntimePack>true</PublishAotUsingRuntimePack>
+    <DisableUnsupportedError>true</DisableUnsupportedError>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,207 @@
+diff --git a/yabause/src/cs2.c b/yabause/src/cs2.c
+index 7890d2f..9563ae6 100644
+--- a/yabause/src/cs2.c
++++ b/yabause/src/cs2.c
+@@ -4355,6 +4355,8 @@ int Cs2LoadState(FILE * fp, int version, int size) {
+       Cs2Area->outconhost = Cs2Area->filter + Cs2Area->outconhostnum;
+ 
+    yread(&check, (void *)&Cs2Area->datatranspartitionnum, 1, 1, fp);
++   /* TuGame: the pointer was left NULL, so a game saved while it was reading from the disc crashed */
++   Cs2Area->datatranspartition = Cs2Area->partition + (Cs2Area->datatranspartitionnum < MAX_SELECTORS ? Cs2Area->datatranspartitionnum : 0);
+    yread(&check, (void *)&Cs2Area->datatransoffset, 4, 1, fp);
+    yread(&check, (void *)&Cs2Area->datanumsecttrans, 4, 1, fp);
+    yread(&check, (void *)&Cs2Area->datatranssectpos, 2, 1, fp);
+diff --git a/yabause/src/libchdr/src/libchdr_chd.c b/yabause/src/libchdr/src/libchdr_chd.c
+index 3cd795e..33d18b6 100644
+--- a/yabause/src/libchdr/src/libchdr_chd.c
++++ b/yabause/src/libchdr/src/libchdr_chd.c
+@@ -1191,7 +1191,12 @@ static chd_error decompress_v5_map(chd_file* chd, chd_header* header)
+ 	/* read the reader */
+ 	core_fseek(chd->file, header->mapoffset, SEEK_SET);
+ 	result = core_fread(chd->file, rawbuf, sizeof(rawbuf));
++	/* TuGame: the map is at the end, a file that was not copied completely has none and the garbage size aborted the app */
++	if (result != sizeof(rawbuf))
++		return CHDERR_READ_ERROR;
+ 	mapbytes = get_bigendian_uint32(&rawbuf[0]);
++	if (mapbytes == 0 || mapbytes > (uint32_t)rawmapsize * 2 + 4096)
++		return CHDERR_INVALID_FILE;
+ 	firstoffs = get_bigendian_uint48(&rawbuf[4]);
+ 	mapcrc = get_bigendian_uint16(&rawbuf[10]);
+ 	lengthbits = rawbuf[12];
+@@ -1202,6 +1207,11 @@ static chd_error decompress_v5_map(chd_file* chd, chd_header* header)
+ 	compressed_ptr = (uint8_t*)malloc(sizeof(uint8_t) * mapbytes);
+ 	core_fseek(chd->file, header->mapoffset + 16, SEEK_SET);
+ 	result = core_fread(chd->file, compressed_ptr, mapbytes);
++	if (result != mapbytes)
++	{
++		free(compressed_ptr);
++		return CHDERR_READ_ERROR;
++	}
+ 	bitbuf = create_bitstream(compressed_ptr, sizeof(uint8_t) * mapbytes);
+ 	header->rawmap = (uint8_t*)malloc(rawmapsize);
+ 
+diff --git a/yabause/src/libretro/libretro.c b/yabause/src/libretro/libretro.c
+index bf18f1f..de39b99 100644
+--- a/yabause/src/libretro/libretro.c
++++ b/yabause/src/libretro/libretro.c
+@@ -600,7 +600,9 @@ static void context_reset(void)
+    if (first_ctx_reset == 1)
+    {
+       first_ctx_reset = 0;
+-      YabauseInit(&yinit);
++      /* TuGame: not a Saturn disc (or a broken file), tell the app instead of showing the core's empty screen */
++      if (YabauseInit(&yinit) != 0)
++         environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, NULL);
+       renderer_running = true;
+       retro_set_resolution();
+       OSDChangeCore(OSDCORE_DUMMY);
+@@ -870,44 +872,40 @@ void retro_set_controller_port_device(unsigned port, unsigned device)
+    }
+ }
+ 
++/* TuGame: the state is made once, the size and the data are two calls */
++static void *state_data;
++static size_t state_size;
++static void state_free(void) { free(state_data); state_data = NULL; state_size = 0; }
++
+ size_t retro_serialize_size(void)
+ {
+    // Disabling savestates until they are safe
++   state_free();
+    if (!rendering_started)
+       return 0;
+-   void *buffer;
+-   size_t size;
+ 
+    ScspMuteAudio(SCSP_MUTE_SYSTEM);
+-   YabSaveStateBuffer (&buffer, &size);
++   if (YabSaveStateBuffer(&state_data, &state_size) != 0)
++      state_free();
+    ScspUnMuteAudio(SCSP_MUTE_SYSTEM);
+ 
+-   free(buffer);
+-
+-   return size;
++   return state_size;
+ }
+ 
+ bool retro_serialize(void *data, size_t size)
+ {
+-   // Disabling savestates until they are safe
+-   if (!rendering_started)
+-      return true;
+-   void *buffer;
+-   size_t out_size;
+-
+-   int error = YabSaveStateBuffer (&buffer, &out_size);
+-
+-   memcpy(data, buffer, size);
+-
+-   free(buffer);
+-   return !error;
++   if (!state_data || size < state_size)
++      return false;
++   memcpy(data, state_data, state_size);
++   state_free();
++   return true;
+ }
+ 
+ bool retro_unserialize(const void *data, size_t size)
+ {
+    // Disabling savestates until they are safe
+    if (!rendering_started)
+-      return true;
++      return false; /* TuGame: the app runs one frame and tries again */
+    int error = YabLoadStateBuffer(data, size);
+    retro_set_resolution();
+ 
+@@ -1092,8 +1090,9 @@ bool retro_load_game(const struct retro_game_info *info)
+    // No "autoselect HLE when bios is missing" ever again !
+    if (does_file_exist(bios_path) != 1)
+    {
+-      log_cb(RETRO_LOG_ERROR, "We are missing the bios, ABORTING\n");
+-      return false;
++      /* TuGame: no BIOS file, so the core's own one */
++      log_cb(RETRO_LOG_WARN, "no BIOS file: the built-in one is used\n");
++      hle_bios_force = true;
+    }
+    if (hle_bios_force)
+    {
+@@ -1101,6 +1100,12 @@ bool retro_load_game(const struct retro_game_info *info)
+    }
+ 
+    join_path(bup_path, sizeof(bup_path), g_save_dir, "yabasanshiro/backup.bin");
++   {
++      /* TuGame: one save memory per game, the app names the file */
++      struct retro_variable v = { "tugame_ram", NULL };
++      if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &v) && v.value)
++         snprintf(bup_path, sizeof(bup_path), "%s", v.value);
++   }
+ 
+    struct retro_input_descriptor desc[] = {
+       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_LEFT,  "D-Pad Left" },
+@@ -1344,6 +1349,8 @@ void retro_unload_game(void)
+    if (!renderer_running)
+       VIDCore->Init();
+    YabauseDeInit();
++   renderer_running = false;
++   first_ctx_reset = 1; /* TuGame: dlclose may keep the library loaded */
+ }
+ 
+ unsigned retro_get_region(void)
+diff --git a/yabause/src/memory.c b/yabause/src/memory.c
+index ee7be64..b089219 100644
+--- a/yabause/src/memory.c
++++ b/yabause/src/memory.c
+@@ -1443,6 +1443,15 @@ void FormatBackupRam(void *mem, u32 size)
+    }
+ }
+ 
++/* TuGame: an Android app has nowhere for tmpfile() to put its file, it returns NULL and the state code crashed */
++#ifdef ANDROID
++#include <sys/syscall.h>
++#include <unistd.h>
++static FILE *StateFile(void) { int fd = (int)syscall(__NR_memfd_create, "yabause-state", 0); return fd < 0 ? NULL : fdopen(fd, "w+b"); }
++#else
++static FILE *StateFile(void) { return tmpfile(); }
++#endif
++
+ //////////////////////////////////////////////////////////////////////////////
+ 
+ int YabSaveStateBuffer(void ** buffer, size_t * size)
+@@ -1454,7 +1463,8 @@ int YabSaveStateBuffer(void ** buffer, size_t * size)
+    if (buffer != NULL) *buffer = NULL;
+    *size = 0;
+ 
+-   fp = tmpfile();
++   fp = StateFile();
++   if (fp == NULL) return -1;
+ 
+    ScspLockThread();
+    status = YabSaveStateStream(fp);
+@@ -1638,7 +1648,8 @@ int YabLoadStateBuffer(const void * buffer, size_t size)
+    FILE * fp;
+    int status;
+ 
+-   fp = tmpfile();
++   fp = StateFile();
++   if (fp == NULL) return -1;
+    fwrite(buffer, 1, size, fp);
+ 
+    fseek(fp, 0, SEEK_SET);
+--- a/yabause/src/cheat.c
++++ b/yabause/src/cheat.c
+@@ -262,8 +262,11 @@
+             if (cheatlist[i].enable == 0)
+                continue;
+             LOG("CheatDoPatches %08X", cheatlist[i].addr);
+-            if (MappedMemoryReadWord(cheatlist[i].addr, NULL) != cheatlist[i].val)
+-               return;
++            /* TuGame: the condition is for the next line only. Returning here
++             * also turned off every cheat that came after it. */
++            if (MappedMemoryReadWord(cheatlist[i].addr, NULL) != cheatlist[i].val
++                && cheatlist[i + 1].type != CHEATTYPE_NONE)
++               i++;
+             break;
+          case CHEATTYPE_BYTEWRITE:
+             if (cheatlist[i].enable == 0)

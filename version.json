@@ -1,0 +1,12 @@
+{
+  "sample": true,
+  "_note": "SAMPLE ONLY. Overwrite this whole file at release (see SITE.md). While \"sample\" is true the page ignores it and links to releases/latest.",
+  "versionCode": 0,
+  "versionName": "0.0.0-sample",
+  "apkUrl": "https://github.com/astronien/TuGame/releases/latest",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "size": 0,
+  "date": "2026-12-29",
+  "changelog": "ตัวอย่าง",
+  "changelogEn": "Sample"
+}

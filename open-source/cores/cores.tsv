@@ -1,0 +1,18 @@
+# แกนที่อยู่ในแอป ตรึงไว้ที่ commit ที่ใช้สร้างจริง (เทียบไฟล์ที่สร้างกับ jniLibs ตรงกันทุกไบต์ 29 ธ.ค. 2569 ก่อนแก้ระบบสูตรโกง หลังจากนั้น mgba, yabasanshiro และ mame2003_plus สร้างใหม่พร้อมแพตช์)
+# core	licence	repo	commit	date	patches
+mgba	MPL-2.0	https://github.com/libretro/mgba	0756cfb071bf1031b60777cfa02efa360a015c32	2026-12-08	mgba.patch
+fceumm	GPL-2.0-or-later	https://github.com/libretro/libretro-fceumm	61d40c753596cea0895701c3a8d27c50714b21b3	2026-12-28	-
+gambatte	GPL-2.0-only	https://github.com/libretro/gambatte-libretro	5ab5012179b54dd2f8c142f324d3e714c98cecac	2026-12-25	-
+stella	GPL-2.0	https://github.com/libretro/stella2014-libretro	7d1361e407e63f29e52892655069e5fb4096e691	2026-09-04	-
+mednafen_pce_fast	GPL-2.0-or-later	https://github.com/libretro/beetle-pce-fast-libretro	2e08e70fdb558ad865b738d48ffab5b03c4716e7	2026-11-27	-
+mednafen_ngp	GPL-2.0-or-later	https://github.com/libretro/beetle-ngp-libretro	a50d5ac288a81f2104ddf43195a4efdd15c72227	2026-06-14	-
+mednafen_wswan	GPL-2.0-or-later	https://github.com/libretro/beetle-wswan-libretro	77d26500ac23f7d30ecfd4014a9ce2bdcbe67963	2026-12-25	-
+mednafen_vb	GPL-2.0-or-later	https://github.com/libretro/beetle-vb-libretro	3d8052cfee21bf3987545edc684c37f150155d4f	2026-12-03	-
+yabasanshiro	GPL-2.0-or-later	https://github.com/libretro/yabause	848ad362e946dee15ff6f9fa66a61366913eda8e	2026-12-13	yabasanshiro.patch
+handy	Zlib	https://github.com/libretro/libretro-handy	bc55d462f0b2d6b073ea93dc552ebd73cec60fd1	2026-04-20	-
+gw	Zlib	https://github.com/libretro/gw-libretro	864cffd1a73acfecc79c9e9daec9f45d71b44efd	2026-12-15	-
+fake08	MIT	https://github.com/jtothebell/fake-08	814991a2571ad3970e386cef48f3b148aa1c27b9	2026-06-13	fake08.patch fake08.z8lua.patch
+snes9x2010	Snes9x (non-commercial)	https://github.com/libretro/snes9x2010	f373e23d6db29c82aacc1737054221562ea5a644	2026-12-28	-
+genesis_plus_gx	Genesis Plus GX (non-commercial)	https://github.com/libretro/Genesis-Plus-GX	5d0164bc3f6795c84bc1f0035554743d14604acc	2026-12-25	-
+picodrive	PicoDrive (non-commercial)	https://github.com/libretro/picodrive	dbdec263599e9aed2a845899ee7e2c32ee74ef0c	2026-12-13	-
+mame2003_plus	MAME (non-commercial)	https://github.com/libretro/mame2003-plus-libretro	d8f78d701e03bb2b9bf04d19557afe12ac916a3e	2026-12-28	mame2003_plus.patch

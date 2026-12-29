@@ -1,0 +1,163 @@
+diff --git a/src/vidhrdw/stvvid.c b/src/vidhrdw/stvvid.c
+index befe7c6..17bfd12 100644
+--- a/src/vidhrdw/stvvid.c
++++ b/src/vidhrdw/stvvid.c
+@@ -145,7 +145,7 @@ static void log_masked(int mask, const char *fmt, ...) { (void)mask; (void)fmt;
+ #elif defined(__GNUC__) && !defined(__APPLE__)
+ /* static TLS: no call to look it up at each access (the core is a shared */
+ /* object), it stays small (a few hundred bytes) to fit when it is loaded */
+-#define VDP2_TLS __thread __attribute__((tls_model("initial-exec")))
++#define VDP2_TLS __thread
+ #else
+ #define VDP2_TLS __thread
+ #endif
+--- a/src/cheat.c
++++ b/src/cheat.c
+@@ -1214,6 +1214,7 @@
+ static void		DoCheatOperation(CheatAction * action);
+ static void		DoCheatAction(CheatAction * action);
+ static void		DoCheatEntry(CheatEntry * entry);
++static void		FrontendCheatSweep(void);
+ 
+ static void		UpdateAllCheatInfo(void);
+ static void		UpdateCheatInfo(CheatEntry * entry, UINT8 isLoadTime);
+@@ -6854,6 +6855,8 @@
+ 
+ 	DisplayWatches(bitmap);
+ 
++	FrontendCheatSweep();
++
+ 	if(cheatsDisabled)
+ 		return;
+ 
+@@ -8453,6 +8456,97 @@
+ 	UpdateAllCheatInfo();
+ }
+ 
++/* TuGame: cheats chosen in the frontend. The frontend sends the whole list every time,
++ * so an entry that comes again is kept with its state (a one-shot cheat does not fire twice)
++ * and the rest go at the next frame. comment = the code, activationKey = 1 while not sent again. */
++void FrontendCheatReset(void)
++{
++	int	i;
++
++	for(i = 0; i < cheatListLength; i++)
++		if(!cheatList[i].name && cheatList[i].comment)
++			cheatList[i].activationKey = 1;
++}
++
++/* code = "type.address.data.extend", four hex numbers as in cheat.dat, joined with '+' */
++void FrontendCheatSet(const char * code)
++{
++	CheatEntry	* entry;
++	int			i;
++
++	for(i = 0; i < cheatListLength; i++)
++	{
++		entry = &cheatList[i];
++
++		if(!entry->name && entry->comment && entry->activationKey && !strcmp(entry->comment, code))
++		{
++			entry->activationKey = 0;
++			return;
++		}
++	}
++
++	i = cheatListLength;
++	ResizeCheatList(i + 1);
++	if(cheatListLength != i + 1)
++		return;
++
++	entry = &cheatList[i];
++	entry->comment = CreateStringCopy((char *) code);
++
++	while(code)
++	{
++		unsigned	type, address, data, extendData;
++
++		if(sscanf(code, "%x.%x.%x.%x", &type, &address, &data, &extendData) == 4)
++		{
++			CheatAction	* action;
++
++			ResizeCheatActionList(entry, entry->actionListLength + 1);
++			if(!entry->actionListLength)
++				break;
++
++			action = &entry->actionList[entry->actionListLength - 1];
++			action->type = type;
++			action->address = address;
++			action->data = action->originalDataField = data;
++			action->extendData = extendData;
++		}
++
++		code = strchr(code, '+');
++		if(code)
++			code++;
++	}
++
++	if(!entry->actionListLength)
++	{
++		ResizeCheatList(i);
++		return;
++	}
++
++	UpdateCheatInfo(entry, 1);
++	entry->flags &= ~(kCheatFlag_Select | kCheatFlag_HasActivationKey);
++	ActivateCheat(entry);
++}
++
++static void FrontendCheatSweep(void)
++{
++	int	i;
++
++	for(i = cheatListLength - 1; i >= 0; i--)
++	{
++		CheatEntry	gone;
++
++		if(cheatList[i].name || !cheatList[i].comment || !cheatList[i].activationKey)
++			continue;
++
++		DeactivateCheat(&cheatList[i]);
++		gone = cheatList[i];
++		memmove(&cheatList[i], &cheatList[i + 1], (cheatListLength - 1 - i) * sizeof(CheatEntry));
++		cheatList[cheatListLength - 1] = gone;
++		ResizeCheatList(cheatListLength - 1);
++	}
++}
++
+ static void DisposeCheatDatabase(void)
+ {
+ 	int	i;
+--- a/src/cheat.h
++++ b/src/cheat.h
+@@ -10,6 +10,9 @@
+ void InitCheat(void);
+ void StopCheat(void);
+ 
++void FrontendCheatReset(void);
++void FrontendCheatSet(const char * code);
++
+ int cheat_menu(struct mame_bitmap *bitmap, int selection);
+ void DoCheat(struct mame_bitmap *bitmap);
+ 
+--- a/src/mame2003/mame2003.c
++++ b/src/mame2003/mame2003.c
+@@ -14,6 +14,7 @@
+ #include <math.h>
+ 
+ #if (HAS_DRZ80 || HAS_CYCLONE)
++#include "cheat.h"
+ #include "frontend_list.h"
+ #endif
+ 
+@@ -699,8 +700,8 @@
+ void *retro_get_memory_data(unsigned type) {return 0;}
+ size_t retro_get_memory_size(unsigned type) {return 0;}
+ bool retro_load_game_special(unsigned game_type, const struct retro_game_info *info, size_t num_info){return false;}
+-void retro_cheat_reset(void){}
+-void retro_cheat_set(unsigned unused, bool unused1, const char* unused2){}
++void retro_cheat_reset(void) { FrontendCheatReset(); }
++void retro_cheat_set(unsigned index, bool enabled, const char* code) { (void)index; if (enabled && code && *code) FrontendCheatSet(code); }
+ void retro_set_video_refresh(retro_video_refresh_t cb) { video_cb = cb; }
+ void retro_set_audio_sample(retro_audio_sample_t cb) { }
+ void retro_set_audio_sample_batch(retro_audio_sample_batch_t cb) { audio_batch_cb = cb; }

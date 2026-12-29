@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://astronien.github.io/TuGame/sitemap.xml

@@ -1,0 +1,9 @@
+The Python runtime of the on-device port
+
+CPython 3.14 for Android, the official package of python.org (PSF license, file PYTHON). Its modules hold: libffi (MIT), Expat (MIT), mpdecimal (BSD-2-Clause), bzip2 (bzip2 license),
+  liblzma of XZ Utils (0BSD), Zstandard (BSD-3-Clause), HACL* (MIT). libcrypto_python.so is OpenSSL 3.5 (Apache-2.0, file OPENSSL).
+  concurrent/futures/process.py and multiprocessing/pool.py are replaced by versions of this project; the first is derived from CPython's.
+capstone 5.0.9 (BSD-3-Clause, file CAPSTONE; the LLVM parts under the University of Illinois/NCSA license), AArch64 only.
+lz4 4.4.5 for Python with the LZ4 library (BSD, file LZ4); PyYAML 6.0.5 (MIT, file PYYAML); fontTools 4.69.1 (MIT, file FONTTOOLS), without its parts for other uses.
+stb_image 2.34 (MIT, file STB_IMAGE) inside PIL/_tuimg.so.
+The packages named Crypto and PIL are this project's own small modules with the interface of pycryptodome and Pillow that the port uses. They hold no code of either.

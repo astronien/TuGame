@@ -1,0 +1,18 @@
+# The games stage.sh makes recipes for: <title ID> <TAB> fps <TAB> tested on this handheld (1 / 0) <TAB> size of the game's data in GB (- : not known) <TAB> RAM in MB the port needs (- : any) <TAB> Thai note the app shows.
+# fps and the notes of the tested ones: porter/ported_here.tsv and the profiles' android.tsv. tested = the port made on a computer ran on the Mangmi Pocket Max; a port made on the handheld itself was not tried yet.
+# Left out, with the reason (make_recipe.py says it too when asked for one):
+#   0100BDE00862A000 Mario Tennis Aces, 010097F018538000 DAVE THE DIVER, 010075101EF84000 Stray: survey profiles. Their game.tsv is made from the game's own files at each port, and the host is
+#     compiled from it, so there is no host to ship. With the profile folder of a port made on a computer (<game folder>/<title ID>_build/profile/<title ID>), make_recipe.py --profiles <folder> makes one
+#   0100AD80208A8000 Demon Slayer 2: 134.6 MB of code in main and 128,463 shaders: the rewrite and the shader split need more memory than 8 GB leave free, and the shaders many hours
+#   0100C49025D3E000 EA SPORTS FC 27: 185 MB of code in main: the rewrite does not fit in 8 GB
+010073700E412000	60	1	-	-	เล่นได้ 60 fps ด้วยไดรเวอร์ของเครื่อง
+010051C0134F8000	30	1	23	7000	ใช้กับอัปเดต 1.70 และ DLC เล่นได้ 30 fps เกมใหญ่มาก พอร์ตนานหลายชั่วโมง เสียบสายชาร์จไว้
+0100DBF01000A000	40	1	4	-	เล่นได้ราว 40 fps
+0100ECD018EBE000	40	1	-	-	เล่นได้ 40-60 fps แบบพกพา ใช้ได้ทั้งตัวเกม 1.0.0 และอัปเดต 1.0.1
+01006BB00C6F0000	30	1	-	-	ใช้กับอัปเดต 1.1.0 เล่นได้ 30 fps แบบพกพา
+0100606026F12000	40	1	8.3	7000	ใช้กับอัปเดต 1.0.1 เล่นได้ 40 fps แบบพกพา พอร์ตนานหลายชั่วโมง เสียบสายชาร์จไว้
+01002B30028F6000	-	0	-	-	ยังไม่เคยลองบนเครื่องนี้ เกมเล็ก เหมาะลองเป็นเกมแรก
+0100701015846000	-	0	-	-	ยังไม่เคยลองบนเครื่องนี้ เกมเล็ก
+010082400BCC6000	-	0	-	-	ยังไม่เคยลองบนเครื่องนี้ เกมเล็ก
+0100D7B01AE58000	-	0	-	-	ยังไม่เคยลองบนเครื่องนี้ เกมเล็ก
+010015100B514000	-	0	-	-	ยังไม่เคยลองบนเครื่องนี้ ใช้ได้ทั้งตัวเกม 1.0.0 และอัปเดต 1.2.1

@@ -1,0 +1,24 @@
+<!-- See Directory.Build.props. TuSsl: folder with lib/libssl.a and lib/libcrypto.a; TuShim: .NET's OpenSSL shim compiled against them (both from build_net.sh). The runtime
+     pack's own shim looks for a libssl.so at run time, which Android does not have. -->
+<Project>
+  <ItemGroup>
+    <!-- An address range of 32 GB for the heap: the default reserves 256 GB, half of the 39-bit address space of many arm64 Android kernels -->
+    <RuntimeHostConfigurationOption Include="System.GC.RegionRange" Value="34359738368" />
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+    <!-- Only as environment variables, in plain hexadecimal (a 0x prefix is ignored without a word): DOTNET_GCgen0size=1000000 (16 MB between young collections; the default follows
+         the CPU's cache size), DOTNET_GCHeapHardLimit=20000000 (a 512 MB ceiling; the tool stops with an error above it) -->
+  </ItemGroup>
+  <Target Name="TuLink" AfterTargets="SetupOSSpecificProps" Condition="$(RuntimeIdentifier.StartsWith('linux-bionic'))">
+    <ItemGroup>
+      <_TuPackShim Include="@(LinkerArg)" Condition="$([System.String]::Copy('%(LinkerArg.Identity)').EndsWith('libSystem.Security.Cryptography.Native.OpenSsl.a'))" />
+      <LinkerArg Remove="@(_TuPackShim)" />
+      <!-- .NET links for API 21, whose libc.so has no stderr symbol (libcrypto refers to it); the app's minSdk is 30 -->
+      <LinkerArg Remove="--target=$(TargetTriple)" />
+      <LinkerArg Include="--target=aarch64-linux-android30" />
+      <LinkerArg Include="$(TuShim)/libSystem.Security.Cryptography.Native.OpenSsl.a;$(TuSsl)/lib/libssl.a;$(TuSsl)/lib/libcrypto.a" />
+      <LinkerArg Include="-Wl,-z,max-page-size=16384" />
+      <LinkerArg Include="-Wl,--exclude-libs,ALL" />
+    </ItemGroup>
+    <Error Condition="'@(_TuPackShim)' == ''" Text="the runtime pack's OpenSSL shim was not found in the link arguments" />
+  </Target>
+</Project>
