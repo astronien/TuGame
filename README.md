@@ -42,6 +42,8 @@
 ## อัปเดต
 
 แอปถามหน้าเว็บของ TuGame วันละครั้งว่ามีรุ่นใหม่ไหม โดยไม่ส่งข้อมูลของเครื่องหรือเกม ปิดได้ที่ ตั้งค่า > อัปเดต TuGame
+ตอนเปิดร้านเกม แอปถามรายการเกมใหม่ของ Homebrew Hub จากเซิร์ฟเวอร์ของผู้ทำ TuGame ไม่เกินวันละครั้ง ไม่ส่งข้อมูลของคุณเช่นกัน
+ถ้าคุณเพิ่มลิงก์ GitHub หรือหน้าเว็บในร้าน แอปอ่านหน้านั้นโดยตรงวันละครั้งเพื่อดูว่ามีเกมใหม่ไหม
 ไฟล์ที่โหลดถูกตรวจลายนิ้วมือและกุญแจก่อน แล้วคุณกดยืนยันติดตั้งเอง เซฟและการตั้งค่าอยู่ครบ
 
 ## พอร์ตเกม Switch ในเครื่อง (ทดลอง)
@@ -86,7 +88,7 @@ TuGame is a game launcher for Android handhelds with a gamepad. Every system's g
 | Matching DuckStation's buttons to the gamepad | set them in DuckStation > Controllers |
 | Installing and removing ported games without a prompt | confirm on the system's page |
 
-**Updates.** Once a day the app asks the TuGame page whether a new version exists, and sends nothing about your device or games. You can turn that off in the settings. A download is checked against its published hash and the signing key, then you confirm the installation. Saves and settings stay.
+**Updates.** Once a day the app asks the TuGame page whether a new version exists, and sends nothing about your device or games. You can turn that off in the settings. When you open the shop, at most once a day, the app also asks a server run by the maker of TuGame for new games on Homebrew Hub, and again sends nothing about you. A download is checked against its published hash and the signing key, then you confirm the installation. Saves and settings stay. If you add a GitHub link or a web page in the shop, the app reads it directly once a day to look for new games.
 
 **Porting Switch games on the device (experimental).** It converts games you dumped from your own console, with your own keys, using nx2android. **No real game has been ported from start to finish on a handheld yet.** The frame rates shown in the app come from games ported on a computer.
 

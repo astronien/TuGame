@@ -1,4 +1,4 @@
-# Sources of the open-source parts of TuGame 0.22.1
+# Sources of the open-source parts of TuGame 0.25.0
 
 - `cores/cores.tsv`: every libretro core in the APK, its licence, repository and the exact commit it was built from.
 - `cores/patches/`: our changes. mGBA, FAKE-08, YabaSanshiro and MAME 2003-Plus are modified; the other cores are unmodified.
@@ -8,5 +8,5 @@
 - `port/`: how the Python, .NET, OpenSSL and Capstone parts were built.
 - `licenses/`: the licence texts. `THIRD_PARTY.md`: the full list.
 
-The complete sources, patches applied, are attached to the release as `TuGame-0.22.1-sources.tar.gz`, beside the APK.
+The complete sources, patches applied, are attached to the release as `TuGame-0.25.0-sources.tar.gz`, beside the APK.
 Offer: for three years after a release, anyone who asks in an issue of this repository gets the complete corresponding source of its GPL and LGPL parts at no charge.
